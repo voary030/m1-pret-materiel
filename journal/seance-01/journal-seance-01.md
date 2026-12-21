@@ -49,7 +49,9 @@ et il faut separer thead et tbody dans une table car thead veut dire l'en tete d
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
 > Réponse : la difference entre id et name,  
-id:
+id: sert pour donne une cle au balise pour l'identifiant utiliser en css (selectionneur)
+name: sert a identifier et attribuer le nom du variable a utiliser dans php
+->c'est le name quon utilisera dans la seance 2
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
@@ -63,7 +65,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :  
+- **Partie / niveau** :  1
 - **Essai seul avant le prompt** (durée, résultat) :  
 - **Prompt envoyé** :  
 - **Réponse retenue** (résumé) :  
