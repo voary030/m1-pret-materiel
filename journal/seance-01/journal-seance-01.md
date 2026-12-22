@@ -33,8 +33,8 @@ Une ligne par étape, remplie pendant le travail.
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
 | 22h36 | 1 | Remplissage des pontilles  | pas de dificulter | remplir les balise div et remplir les href avec les lien aproprier |
-| 23h33 | 2 |  |  |  |
-|  | 3 |  |  |  |
+| 23h33 | 2 | Remplissage des pontilles |  |  |
+| 18h38 | 3 |  |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
@@ -65,7 +65,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :  1
+- **Partie / niveau** :  
 - **Essai seul avant le prompt** (durée, résultat) :  
 - **Prompt envoyé** :  
 - **Réponse retenue** (résumé) :  
