@@ -1,65 +1,87 @@
 <!doctype html>
 <html lang="fr">
-  <head>
+
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Équipements | Prêt de matériel</title>
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link href="css/style.css" rel="stylesheet" />
-  </head>
-  <body>
-    <div>
-      <h1>Prêt de matériel</h1>
-      <div>
-        <a href="index.html">Accueil</a>
-        <a href="liste.html">Équipements</a>
-        <a href="formulaire.html">Nouveau prêt</a>
-      </div>
+    <style>
+        #navbar,
+        #navbar * {
+            border: solid 1px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg bg-info">
+        <div class="container">
+            <!-- Marque -->
+            <h1><a class="navbar-brand" href="#"> Prêt de matériel </a></h1>
+
+            <!-- Bouton hamburger -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+                aria-controls="navbarMenu" aria-expanded="false" aria-label="Ouvrir le menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Menu -->
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="index.html"> Accueil </a>
+
+                    <a class="nav-link active" aria-current="page" href="liste.html">
+                        Équipements
+                    </a>
+
+                    <a class="nav-link" href="formulaire.html"> Nouveau prêt </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2 class="my-4">Équipements</h2>
+        <table class="my-4">
+            <thead>
+                <tr>
+                    <th>Référence</th>
+                    <th>Désignation</th>
+                    <th>État</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>VP-001</td>
+                    <td>Vidéoprojecteur</td>
+                    <td>Disponible</td>
+                    <td><a href="detail.html">Voir</a></td>
+                </tr>
+                <tr>
+                    <td>VP-002</td>
+                    <td>Stabilisateur</td>
+                    <td>Prêté</td>
+                    <td><a href="detail.html">Voir</a></td>
+                </tr>
+                <tr>
+                    <td>VP-003</td>
+                    <td>Ecran</td>
+                    <td>En panne</td>
+                    <td><a href="detail.html">Voir</a></td>
+                </tr>
+                <!-- à ajouter : 3 autres équipements -->
+            </tbody>
+        </table>
     </div>
 
     <div>
-      <h2>Équipements</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Référence</th>
-            <th>Désignation</th>
-            <th>État</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>VP-001</td>
-            <td>Vidéoprojecteur</td>
-            <td>Disponible</td>
-            <td><a href="detail.html">Voir</a></td>
-          </tr>
-          <tr>
-            <td>VP-002</td>
-            <td>Stabilisateur</td>
-            <td>Prêté</td>
-            <td><a href="detail.html">Voir</a></td>
-          </tr>
-          <tr>
-            <td>VP-003</td>
-            <td>Ecran</td>
-            <td>En panne</td>
-            <td><a href="detail.html">Voir</a></td>
-          </tr>
-          <!-- à ajouter : 3 autres équipements -->
-        </tbody>
-      </table>
-    </div>
-
-    <div>
-      <p>© 2026 ITUniversity</p>
+        <p>© 2026 ITUniversity</p>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
 
-  </body>
 </html>
