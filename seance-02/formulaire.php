@@ -1,3 +1,34 @@
+<?php 
+include __DIR__ . '/inc/db.php';
+$pdo = connecter();
+$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+
+
+$erreur = '';
+$succes = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $emprunteur = trim($_POST['emprunteur'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $equipement_id = (int) ($_POST['equipement'] ?? 0);
+    $date_sortie = $_POST['date_sortie'] ?? '';
+    $date_retour_prevue = $_POST['date_retour_prevue'] ?? '';
+    $remarques = trim($_POST['remarques'] ?? '');
+
+    if (empty($emprunteur) || empty($email) || empty($equipement_id) || empty($date_sortie) || empty($date_retour_prevue)) {
+        $erreur = 'Tous les champs sont obligatoires.';
+    } else {
+        $stmt = $pdo->prepare('INSERT INTO prets (emprunteur, email, equipement_id, date_sortie, date_retour_prevue, remarques) VALUES (?, ?, ?, ?, ?, ?)');
+        if ($stmt->execute([$emprunteur, $email, $equipement_id, $date_sortie, $date_retour_prevue, $remarques])) {
+            $succes = 'Le prêt a été enregistré avec succès.';
+        } else {
+            $erreur = 'Une erreur est survenue lors de l\'enregistrement du prêt.';
+        }
+    }
+}
+
+?>
+
 <!doctype html>
 <html lang="fr">
   <head>
@@ -53,7 +84,14 @@
 
     <div class="container-fluid">
       <h2>Nouveau prêt</h2>
-      <form action="#" method="post">
+      <?php if ($erreur !== ''): ?>
+  <div class="alert alert-danger"><?= e($erreur) ?></div>
+<?php endif; ?>
+
+<?php if ($succes !== ''): ?>
+  <div class="alert alert-success"><?= e($succes) ?></div>
+<?php endif; ?>
+      <form action="" method="post">
         <label class="form-label" for="emprunteur">Nom de l'emprunteur</label>
         <input class="form-control mb-3" type="text" id="emprunteur" name="emprunteur" required />
 
@@ -62,10 +100,9 @@
 
         <label class="form-label" for="equipement">Équipement</label>
         <select class="form-select  mb-3" id="equipement" name="equipement">
-          <option value="VP-001">Vidéoprojecteur</option>
-          <option value="VP-002">Stabilisateur</option>
-          <option value="VP-003">Ecran</option>
-          <!-- compléter avec vos équipements -->
+          <?php foreach ($equipements as $eq): ?>
+            <option value="<?= (int) $eq['id'] ?>"><?= e($eq['reference']) ?> - <?= e($eq['designation']) ?></option>
+          <?php endforeach; ?>
         </select>
 
         <div class="row  mb-3" >
@@ -75,8 +112,8 @@
         </div>
 
         <div class="col-md-6 ">
-        <label class="form-label" for="date_retour">Retour prévu</label>
-        <input class="form-control" type="date" id="date_retour" name="date_retour" required />
+        <label class="form-label" for="date_retour_prevue">Retour prévu</label>
+        <input class="form-control" type="date" id="date_retour_prevue" name="date_retour_prevue" required />
         </div>
 
         </div>

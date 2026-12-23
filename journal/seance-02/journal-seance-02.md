@@ -31,7 +31,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 19h20| 1 | -se docummenter de php<br>-demander a IA le quoi et le pourquoi des termes non comprise<br>-completer les pointillers | | |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -43,11 +43,17 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse :le premier lancement de php init.php creer le fichier la base de donne pre.sqlite et au dexieme lancement il ne creer plus le fichier car il y a deja un condition qui dit que si le fichier existe in ne creer plus  
+PDO::ERRMODE_EXCEPTION a pour role de dire que il faut afficher les erreur sql si il y en a
+le fichier .sqlite nèst pas versionne car ca change a chaque action et on a pas besoin de historiser les changement dedans car ce sont des donnes reel pas la base en sql
+
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse :`<?= ... ?>` est aussi une balise php mais version courte mais `<?php echo ... ?>` sert juste afficher les textes dans le focntion echo,  
+recfitification apres IA:
+<?= ... ?> est un raccourci de <?php echo ... ?>. Les deux permettent d'afficher une valeur.  
+on met (int) devant $eq['id'] car ca sert a convertiser le outpout en Int car id doit etre generalement en int
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 

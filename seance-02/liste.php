@@ -1,3 +1,14 @@
+<?php
+require __DIR__ . '/inc/db.php';
+$erreur = '';
+$succes = '';
+
+$pdo = connecter();
+$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+
+
+?>
+
 <!doctype html>
 <html lang="fr">
 
@@ -14,6 +25,7 @@
         }
     </style>
 </head>
+
 
 <body>
     <nav class="navbar navbar-expand-lg bg-info">
@@ -55,50 +67,24 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>VP-001</td>
-                    <td>Vidéoprojecteur</td>
-                    <td ><span class="badge text-bg-success">Disponible</span></td>
-                    <td ><a class="btn btn-outline-primary btn-sm" href="detail.php">Voir</a></td>
-                </tr>
-                <tr>
-                    <td>VP-002</td>
-                    <td>Stabilisateur</td>
-                    <td ><span class="badge text-bg-danger">Prêté</span></td>
-                    <td ><a class="btn btn-outline-primary btn-sm" href="detail.php">Voir</a></td>
-                </tr>
-                <tr>
-                    <td>VP-003</td>
-                    <td>Ecran</td>
-                    <td ><span class="badge text-bg-warning">En panne</span></td>
-                    <td ><a class="btn btn-outline-primary btn-sm" href="detail.php">Voir</a></td>
-                </tr>
-                <!-- à ajouter : 3 autres équipements -->
+    <?php if(empty($equipements)): ?>
+        <tr>
+            <td colspan="4" class="text-center">Aucun équipement disponible.</td>
+        </tr>
+    <?php else: ?>
+  <?php foreach ($equipements as $eq): ?>
+    <tr>
+      <td><?= e($eq['reference']) ?></td>
+      <td><?= e($eq['designation']) ?></td>
+      <td > <span class="badge text-bg-<?= $eq['etat'] === 'Disponible' ? 'success' : ($eq['etat'] === 'Prêté' ? 'danger' : 'warning') ?>"><?= e($eq['etat']) ?></span></td>
+      <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+    </tr>
+  <?php endforeach; ?>
+    <?php endif; ?>
             </tbody>
         </table>
         </div>
     </div>
-
-
-<!-- 
-<div class="container my-4">
-    <div class="row bg-black text-white">
-        <div class=" col-3 col-md-4 col-lg-8">Colonne 1</div>
-        <div class=" col-3 col-md-4 col-lg-2">Colonne 2</div>
-        <div class=" col-3 col-md-4 col-lg-2">Colonne 3</div>
-    </div>
-</div>
-
-<div class="d-flex flex-column w-10 justify-content-between">
-    <div>Col 1</div>
-    <div>Col 2</div>
-    <div>Col 3</div>
-</div>
-
-<div class="d-flex align-items-center gap-5">
-    <span>Vidéoprojecteur</span>
-    <span class="badge text-bg-success">Disponible</span>
-</div> -->
 
     <div>
         <p>© 2026 ITUniversity</p>
